@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <h1>Create QR Code</h1>
+            <p class="subtitle">Enter a link or text to generate</p>
+
+            <form method="POST" action="/">
+                <div class="input-group">
+                    <input type="text" name="link" id="link" value="{{ link }}" placeholder="https://example.com" required autocomplete="off">
+                    <button type="submit" class="generate-btn">
+                        <span>Generate</span>
+                    </button>
+                </div>
+            </form>
+
+            {% if qr_code %}
+            <div class="result-container fade-in">
+                <div class="qr-wrapper">
+                    <img src="data:image/png;base64,{{ qr_code }}" alt="Generated QR Code" id="qr-image">
+                </div>
+                <a href="data:image/png;base64,{{ qr_code }}" download="qrcode.png" class="download-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download QR Code
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Simple micro-animation on submit
+        const form = document.querySelector('form');
+        const btn = document.querySelector('.generate-btn');
+        
+        form.addEventListener('submit', () => {
+            btn.classList.add('loading');
+            btn.querySelector('span').textContent = 'Generating...';
+        });
+    </script>
+</body>
+</html>
